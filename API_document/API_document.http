@@ -1,6 +1,24 @@
 @API_document_HostAddress = http://localhost:5087
 
-GET {{API_document_HostAddress}}/weatherforecast/
+GET {{API_document_HostAddress}}/api/authors
 Accept: application/json
 
 ###
+
+GET {{API_document_HostAddress}}/api/authors/1
+Accept: application/json
+
+###
+
+GET {{API_document_HostAddress}}/api/authors/999
+Accept: application/json
+
+###
+
+GET {{API_document_HostAddress}}/api/authors/0
+Accept: application/json
+
+###
+
+GET {{API_document_HostAddress}}/api/authors/-1
+Accept: application/json

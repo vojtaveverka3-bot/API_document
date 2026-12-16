@@ -1,0 +1,9 @@
+using API_document.Entities;
+
+namespace API_document.Repositories;
+
+public interface IAuthorRepository
+{
+    Task<List<Author>> GetAllAsync();
+    Task<Author?> GetByIdAsync(int id);
+}

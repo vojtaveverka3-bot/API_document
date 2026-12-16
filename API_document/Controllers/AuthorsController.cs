@@ -1,4 +1,5 @@
-﻿using API_document.Entities;
+using API_document.Entities;
+using API_document.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API_document.Controllers;
@@ -7,16 +8,30 @@ namespace API_document.Controllers;
 [Route("api/authors")]
 public class AuthorsController : ControllerBase
 {
-    private static readonly List<Author> Authors =
-    [
-        new Author { Id = 1, FirstName = "Karel", LastName = "Čapek", BirthYear = 1890 },
-        new Author { Id = 2, FirstName = "Božena", LastName = "Němcová", BirthYear = 1820 },
-        new Author { Id = 3, FirstName = "Jaroslav", LastName = "Hašek", BirthYear = 1883 }
-    ];
+    private readonly AuthorService _authorService;
+
+    public AuthorsController(AuthorService authorService)
+    {
+        _authorService = authorService;
+    }
 
     [HttpGet]
-    public ActionResult<List<Author>> GetAll()
+    public async Task<ActionResult<List<Author>>> GetAll()
     {
-        return Ok(Authors);
+        var authors = await _authorService.GetAllAsync();
+        return Ok(authors);
+    }
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<Author>> GetById(int id)
+    {
+        var author = await _authorService.GetByIdAsync(id);
+
+        if (author is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(author);
     }
 }
