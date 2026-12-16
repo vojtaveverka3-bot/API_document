@@ -22,3 +22,23 @@ Accept: application/json
 
 GET {{API_document_HostAddress}}/api/authors/-1
 Accept: application/json
+
+###
+
+POST {{API_document_HostAddress}}/api/authors
+Content-Type: application/json
+
+{
+  "firstName": "Jan",
+  "lastName": "Neruda",
+  "birthYear": 1834
+}
+
+###
+
+POST {{API_document_HostAddress}}/api/authors
+Content-Type: application/json
+
+{
+  "firstName": "Jan"
+}

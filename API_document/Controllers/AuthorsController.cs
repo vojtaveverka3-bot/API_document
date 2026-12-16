@@ -1,3 +1,4 @@
+using API_document.Dtos;
 using API_document.Entities;
 using API_document.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -33,5 +34,12 @@ public class AuthorsController : ControllerBase
         }
 
         return Ok(author);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<Author>> Create(AuthorDto dto)
+    {
+        var author = await _authorService.AddAsync(dto);
+        return CreatedAtAction(nameof(GetById), new { id = author.Id }, author);
     }
 }

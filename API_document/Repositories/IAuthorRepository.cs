@@ -6,4 +6,5 @@ public interface IAuthorRepository
 {
     Task<List<Author>> GetAllAsync();
     Task<Author?> GetByIdAsync(int id);
+    Task<Author> AddAsync(Author author);
 }

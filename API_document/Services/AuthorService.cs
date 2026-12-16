@@ -1,3 +1,4 @@
+using API_document.Dtos;
 using API_document.Entities;
 using API_document.Repositories;
 
@@ -25,5 +26,15 @@ public class AuthorService
         }
 
         return await _repository.GetByIdAsync(id);
+    }
+
+    public Task<Author> AddAsync(AuthorDto author)
+    {
+        return _repository.AddAsync(new Author
+        {
+            FirstName = author.FirstName,
+            LastName = author.LastName,
+            BirthYear = author.BirthYear
+        });
     }
 }
