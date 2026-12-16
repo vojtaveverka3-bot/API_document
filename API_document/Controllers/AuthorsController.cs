@@ -42,4 +42,28 @@ public class AuthorsController : ControllerBase
         var author = await _authorService.AddAsync(dto);
         return CreatedAtAction(nameof(GetById), new { id = author.Id }, author);
     }
+
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update(int id, AuthorDto dto)
+    {
+        var updated = await _authorService.UpdateAsync(id, dto);
+        if (!updated)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var deleted = await _authorService.DeleteAsync(id);
+        if (!deleted)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
+    }
 }

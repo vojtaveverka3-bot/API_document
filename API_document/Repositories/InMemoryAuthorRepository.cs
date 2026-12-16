@@ -44,4 +44,27 @@ public class InMemoryAuthorRepository : IAuthorRepository
             return Task.FromResult(author);
         }
     }
+
+    public Task<bool> UpdateAsync(Author author)
+    {
+        lock (_lock)
+        {
+            var index = _authors.FindIndex(item => item.Id == author.Id);
+            if (index < 0)
+            {
+                return Task.FromResult(false);
+            }
+
+            _authors[index] = author;
+            return Task.FromResult(true);
+        }
+    }
+
+    public Task<bool> DeleteAsync(int id)
+    {
+        lock (_lock)
+        {
+            return Task.FromResult(_authors.RemoveAll(author => author.Id == id) > 0);
+        }
+    }
 }

@@ -1,4 +1,6 @@
 @API_document_HostAddress = http://localhost:5087
+# Po čerstvém startu má první vytvořený autor ID 4. Jinak sem zadej ID z odpovědi POST.
+@TestAuthorId = 4
 
 GET {{API_document_HostAddress}}/api/authors
 Accept: application/json
@@ -42,3 +44,54 @@ Content-Type: application/json
 {
   "firstName": "Jan"
 }
+
+###
+
+PUT {{API_document_HostAddress}}/api/authors/{{TestAuthorId}}
+Content-Type: application/json
+
+{
+  "firstName": "Jan",
+  "lastName": "Neruda"
+}
+
+###
+
+GET {{API_document_HostAddress}}/api/authors/{{TestAuthorId}}
+Accept: application/json
+
+###
+
+PUT {{API_document_HostAddress}}/api/authors/{{TestAuthorId}}
+Content-Type: application/json
+
+{
+  "lastName": "Neruda"
+}
+
+###
+
+PUT {{API_document_HostAddress}}/api/authors/999
+Content-Type: application/json
+
+{
+  "firstName": "Jan",
+  "lastName": "Neruda"
+}
+
+###
+
+DELETE {{API_document_HostAddress}}/api/authors/{{TestAuthorId}}
+
+###
+
+GET {{API_document_HostAddress}}/api/authors/{{TestAuthorId}}
+Accept: application/json
+
+###
+
+DELETE {{API_document_HostAddress}}/api/authors/{{TestAuthorId}}
+
+###
+
+DELETE {{API_document_HostAddress}}/api/authors/0

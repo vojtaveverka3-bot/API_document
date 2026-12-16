@@ -28,13 +28,29 @@ public class AuthorService
         return await _repository.GetByIdAsync(id);
     }
 
-    public Task<Author> AddAsync(AuthorDto author)
+    public Task<Author> AddAsync(AuthorDto dto)
     {
-        return _repository.AddAsync(new Author
+        return _repository.AddAsync(CreateAuthor(dto, 0));
+    }
+
+    public Task<bool> UpdateAsync(int id, AuthorDto dto)
+    {
+        return _repository.UpdateAsync(CreateAuthor(dto, id));
+    }
+
+    public Task<bool> DeleteAsync(int id)
+    {
+        return _repository.DeleteAsync(id);
+    }
+
+    private static Author CreateAuthor(AuthorDto dto, int id)
+    {
+        return new Author
         {
-            FirstName = author.FirstName,
-            LastName = author.LastName,
-            BirthYear = author.BirthYear
-        });
+            Id = id,
+            FirstName = dto.FirstName,
+            LastName = dto.LastName,
+            BirthYear = dto.BirthYear
+        };
     }
 }
